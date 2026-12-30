@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: vrs-seating
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && flask --app app db upgrade
+    startCommand: gunicorn "app:create_app()"
+    envVars:
+      - {key: PYTHON_VERSION, value: 3.12.3}
+      - {key: SECRET_KEY, generateValue: true}
+      - {key: DATABASE_URL, sync: false}
+      - {key: COOKIE_SECURE, value: "1"}
+      - {key: TRUST_PROXY, value: "1"}

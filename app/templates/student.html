@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h1 class="h4">{{user.name}} ({{user.username}}, {{user.department}})</h1>
+<div class="table-responsive"><table class="table"><tr><th>Subject<th>Date<th>Session<th>Room<th>Building<th>Block<th>Seat<th>Slip</tr>{% for a in rows %}<tr><td>{{a.exam.subject}}<td>{{a.exam.date}}<td>{{a.exam.session}}<td>{{a.room.number}}<td>{{a.room.building}}<td>{{a.block}}<td>{{a.seat}}<td><a href="/student/slip/{{a.exam_id}}.pdf">Download</a></tr>{% else %}<tr><td colspan="7">No seat has been allotted yet.</tr>{% endfor %}</table></div>{% endblock %}
